@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>مدينة الإمام الحسين (ع) الطبية - المساعد الذكي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ========== Theme Variables ========== */
+    :root {
+      --bg-color: #0c0c0e;
+      --glass-bg: rgba(20, 20, 25, 0.7);
+      --glass-bg-hover: rgba(30, 30, 40, 0.8);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --text-color: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.7);
+      --text-muted: rgba(255, 255, 255, 0.4);
+      --accent-primary: #00f2fe;
+      --accent-secondary: #4facfe;
+      --accent-gradient: linear-gradient(135deg, #00f2fe, #4facfe);
+      --neon-glow: rgba(0, 242, 254, 0.4);
+      --neon-glow-strong: rgba(0, 242, 254, 0.6);
+      --shadow: 0 15px 35px rgba(0,0,0,0.5);
+      --bot-bubble: rgba(255, 255, 255, 0.07);
+      --bot-bubble-border: rgba(255, 255, 255, 0.1);
+      --user-bubble: linear-gradient(135deg, #00f2fe, #4facfe);
+      --input-bg: rgba(255, 255, 255, 0.06);
+      --input-border: rgba(255, 255, 255, 0.1);
+      --success-color: #00e676;
+      --error-color: #ff5252;
+      --transition-speed: 0.4s;
+    }
+
+    [data-theme="light"] {
+      --bg-color: #f0f2f5;
+      --glass-bg: rgba(255, 255, 255, 0.75);
+      --glass-bg-hover: rgba(255, 255, 255, 0.85);
+      --glass-border: rgba(0, 0, 0, 0.08);
+      --text-color: #1a1a1b;
+      --text-secondary: rgba(0, 0, 0, 0.65);
+      --text-muted: rgba(0, 0, 0, 0.4);
+      --accent-primary: #3b82f6;
+      --accent-secondary: #8b5cf6;
+      --accent-gradient: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      --neon-glow: rgba(59, 130, 246, 0.3);
+      --neon-glow-strong: rgba(59, 130, 246, 0.5);
+      --shadow: 0 10px 30px rgba(0,0,0,0.08);
+      --bot-bubble: rgba(0, 0, 0, 0.04);
+      --bot-bubble-border: rgba(0, 0, 0, 0.08);
+      --user-bubble: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      --input-bg: rgba(0, 0, 0, 0.04);
+      --input-border: rgba(0, 0, 0, 0.1);
+      --success-color: #10b981;
+      --error-color: #ef4444;
+    }
+
+    [data-theme="neon"] {
+      --bg-color: #050505;
+      --glass-bg: rgba(0, 243, 255, 0.05);
+      --glass-bg-hover: rgba(0, 243, 255, 0.1);
+      --glass-border: rgba(0, 243, 255, 0.2);
+      --text-color: #00f3ff;
+      --text-secondary: rgba(0, 243, 255, 0.7);
+      --text-muted: rgba(0, 243, 255, 0.4);
+      --accent-primary: #00f3ff;
+      --accent-secondary: #ff00ff;
+      --accent-gradient: linear-gradient(135deg, #00f3ff, #ff00ff);
+      --neon-glow: rgba(0, 243, 255, 0.5);
+      --neon-glow-strong: rgba(0, 243, 255, 0.8);
+      --shadow: 0 10px 40px rgba(0, 243, 255, 0.15);
+      --bot-bubble: rgba(0, 243, 255, 0.06);
+      --bot-bubble-border: rgba(0, 243, 255, 0.15);
+      --user-bubble: linear-gradient(135deg, #00f3ff, #ff00ff);
+      --input-bg: rgba(0, 243, 255, 0.06);
+      --input-border: rgba(0, 243, 255, 0.15);
+      --success-color: #00ff88;
+      --error-color: #ff3366;
+    }
+
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: 'Cairo', 'Outfit', sans-serif;
+    }
+
+    body, html {
+      width: 100%; height: 100%;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      overflow: hidden;
+      transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+    }
+
+    /* ========== Background ========== */
+    .bg-layer {
+      position: fixed; inset: 0; z-index: 0;
+    }
+    .bg-gradient {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #0c0c0e 0%, #1a1040 50%, #0d1b2a 100%);
+      animation: bgShift 20s ease-in-out infinite alternate;
+    }
+    [data-theme="light"] .bg-gradient {
+      background: linear-gradient(135deg, #e0e5ec, #f0f2f5, #dde4ee);
+    }
+    [data-theme="neon"] .bg-gradient {
+      background: linear-gradient(135deg, #050505, #0a001a, #000a1a);
+    }
+    @keyframes bgShift {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(15deg); }
+    }
+    .bg-overlay {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.5) 100%);
+    }
+    [data-theme="light"] .bg-overlay {
+      background: radial-gradient(ellipse at center, rgba(255,255,255,0) 0%, rgba(240,242,245,0.3) 100%);
+    }
+
+    /* Floating particles */
+    .particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .particle {
+      position: absolute; border-radius: 50%;
+      background: var(--accent-primary); opacity: 0.12;
+      animation: pFloat linear infinite;
+    }
+    @keyframes pFloat {
+      0% { transform: translateY(100vh); opacity: 0; }
+      10% { opacity: 0.15; }
+      90% { opacity: 0.15; }
+      100% { transform: translateY(-5vh); opacity: 0; }
+    }
+
+    /* ========== Chat Container ========== */
+    .chat-container {
+      display: flex; flex-direction: column;
+      width: 100%; height: 100%;
+      position: absolute; inset: 0;
+      z-index: 10;
+    }
+
+    /* ========== Header ========== */
+    .chat-header {
+      background: var(--glass-bg);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 10px 14px;
+      display: flex; align-items: center; gap: 10px;
+      flex-shrink: 0;
+      position: relative;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    [data-theme="neon"] .chat-header {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3), 0 1px 0 var(--glass-border);
+    }
+
+    .header-avatar {
+      width: 40px; height: 40px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 20px var(--neon-glow);
+      position: relative;
+    }
+    .header-avatar i {
+      font-size: 1.2rem;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .header-avatar::after {
+      content: '';
+      position: absolute; inset: -2px;
+      border-radius: 16px;
+      border: 1.5px solid var(--accent-primary);
+      opacity: 0.3;
+      animation: avatarPulse 3s infinite;
+    }
+    @keyframes avatarPulse {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.05); }
+    }
+
+    .header-info { flex: 1; min-width: 0; }
+    .header-info h1 {
+      font-size: clamp(11px, 2.5vw, 14px);
+      font-weight: 800;
+      color: var(--text-color);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .header-info p {
+      font-size: clamp(9px, 2vw, 11px);
+      color: var(--text-secondary);
+    }
+    .status-dot {
+      width: 7px; height: 7px;
+      background: var(--success-color);
+      border-radius: 50%;
+      display: inline-block;
+      margin-left: 4px;
+      box-shadow: 0 0 8px var(--success-color);
+      animation: statusPulse 2s infinite;
+    }
+    @keyframes statusPulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 8px var(--success-color); }
+      50% { opacity: 0.5; box-shadow: 0 0 4px var(--success-color); }
+    }
+
+    .header-actions { display: flex; gap: 5px; flex-shrink: 0; }
+    .header-btn {
+      width: 32px; height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px;
+      transition: all 0.3s ease;
+    }
+    .header-btn:hover {
+      background: var(--glass-bg-hover);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      box-shadow: 0 0 15px var(--neon-glow);
+    }
+    .header-btn.active {
+      background: var(--accent-primary);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 0 15px var(--neon-glow);
+    }
+
+    /* Open in new window button */
+    .open-external-btn {
+      display: none;
+      width: auto;
+      padding: 0 10px;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, rgba(0,242,254,0.15), rgba(79,172,254,0.15));
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+    .open-external-btn i { font-size: 10px; }
+    .open-external-btn:hover {
+      background: linear-gradient(135deg, rgba(0,242,254,0.25), rgba(79,172,254,0.25));
+    }
+    .in-iframe .open-external-btn { display: flex; }
+
+    /* ========== Messages Area ========== */
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto; overflow-x: hidden;
+      padding: 14px 12px;
+      display: flex; flex-direction: column; gap: 10px;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+    .chat-messages::-webkit-scrollbar { width: 3px; }
+    .chat-messages::-webkit-scrollbar-track { background: transparent; }
+    .chat-messages::-webkit-scrollbar-thumb { background: var(--accent-primary); border-radius: 3px; opacity: 0.4; }
+
+    /* ========== Messages ========== */
+    .message {
+      display: flex; gap: 8px;
+      max-width: 88%;
+      animation: msgIn 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .message.bot { align-self: flex-start; }
+    .message.user { align-self: flex-end; flex-direction: row-reverse; }
+
+    .message-avatar {
+      width: 30px; height: 30px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; flex-shrink: 0; margin-top: 3px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+    }
+    .message.bot .message-avatar {
+      color: var(--accent-primary);
+      box-shadow: 0 0 10px var(--neon-glow);
+    }
+    .message.user .message-avatar {
+      background: var(--accent-gradient);
+      color: #fff; border: none;
+    }
+
+    .message-content { display: flex; flex-direction: column; min-width: 0; }
+
+    .message-bubble {
+      padding: 10px 14px;
+      border-radius: 18px;
+      font-size: clamp(12px, 2.8vw, 14px);
+      line-height: 1.8;
+      word-wrap: break-word; overflow-wrap: break-word;
+      white-space: pre-wrap;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .message.bot .message-bubble {
+      background: var(--bot-bubble);
+      border: 1px solid var(--bot-bubble-border);
+      color: var(--text-color);
+      border-bottom-right-radius: 5px;
+    }
+    [data-theme="neon"] .message.bot .message-bubble {
+      box-shadow: 0 0 8px rgba(0, 243, 255, 0.05);
+    }
+    .message.user .message-bubble {
+      background: var(--user-bubble);
+      color: #ffffff;
+      border-bottom-left-radius: 5px;
+      box-shadow: 0 4px 15px var(--neon-glow);
+    }
+
+    .message-footer {
+      display: flex; align-items: center;
+      gap: 6px; margin-top: 3px; padding: 0 4px;
+    }
+    .message-time { font-size: 9px; color: var(--text-muted); }
+
+    .speak-btn {
+      background: none; border: none;
+      cursor: pointer; padding: 2px;
+      color: var(--text-muted);
+      font-size: 13px;
+      transition: all 0.3s ease;
+    }
+    .speak-btn:hover { color: var(--accent-primary); }
+    .speak-btn.speaking { color: var(--accent-primary); animation: statusPulse 1s infinite; }
+
+    /* ========== Typing Indicator ========== */
+    .typing-indicator { display: none; align-self: flex-start; gap: 8px; max-width: 85%; }
+    .typing-indicator.active { display: flex; }
+    .typing-dots {
+      background: var(--bot-bubble);
+      border: 1px solid var(--bot-bubble-border);
+      padding: 12px 16px;
+      border-radius: 18px;
+      border-bottom-right-radius: 5px;
+      display: flex; gap: 5px; align-items: center;
+      backdrop-filter: blur(10px);
+    }
+    .typing-dots span {
+      width: 7px; height: 7px;
+      background: var(--accent-primary);
+      border-radius: 50%;
+      animation: typing 1.4s infinite;
+      box-shadow: 0 0 6px var(--neon-glow);
+    }
+    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes typing {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.3; }
+      30% { transform: translateY(-6px); opacity: 1; }
+    }
+
+    /* ========== Quick Questions ========== */
+    .quick-questions {
+      display: flex; flex-wrap: wrap;
+      gap: 6px; padding: 8px 12px;
+      background: transparent;
+      flex-shrink: 0;
+    }
+    .quick-btn {
+      background: var(--glass-bg);
+      backdrop-filter: blur(15px);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 6px 12px;
+      font-size: clamp(10px, 2.2vw, 12px);
+      font-family: 'Cairo', 'Outfit', sans-serif;
+      color: var(--accent-primary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.3s ease;
+      font-weight: 700;
+    }
+    .quick-btn:hover {
+      background: var(--glass-bg-hover);
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 15px var(--neon-glow);
+      transform: translateY(-2px);
+    }
+
+    /* ========== Input Area ========== */
+    .chat-input-area {
+      padding: 10px 12px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border-top: 1px solid var(--glass-border);
+      display: flex; gap: 6px;
+      align-items: flex-end;
+      flex-shrink: 0;
+    }
+
+    .chat-input-area textarea {
+      flex: 1;
+      border: 1px solid var(--input-border);
+      border-radius: 16px;
+      padding: 9px 14px;
+      font-size: clamp(12px, 2.8vw, 14px);
+      font-family: 'Cairo', 'Outfit', sans-serif;
+      resize: none; outline: none;
+      max-height: 70px; min-height: 38px;
+      line-height: 1.5;
+      background: var(--input-bg);
+      color: var(--text-color);
+      transition: all 0.3s ease;
+    }
+    .chat-input-area textarea:focus {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 15px var(--neon-glow);
+    }
+    .chat-input-area textarea::placeholder { color: var(--text-muted); }
+
+    .input-btn {
+      width: 38px; height: 38px;
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.3s ease;
+      font-size: 15px;
+    }
+
+    .send-btn {
+      background: var(--accent-gradient);
+      border: none;
+      color: #fff;
+      box-shadow: 0 0 20px var(--neon-glow);
+    }
+    .send-btn:hover {
+      box-shadow: 0 0 30px var(--neon-glow-strong);
+      transform: scale(1.05);
+    }
+    .send-btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none !important; box-shadow: none; }
+
+    .mic-btn {
+      background: var(--glass-bg);
+      color: var(--text-secondary);
+    }
+    .mic-btn:hover {
+      background: var(--glass-bg-hover);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+    .mic-btn.recording {
+      background: rgba(255, 82, 82, 0.15);
+      border-color: var(--error-color);
+      color: var(--error-color);
+      animation: micPulse 1.5s infinite;
+    }
+    @keyframes micPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255,82,82,0.3); }
+      50% { box-shadow: 0 0 0 10px rgba(255,82,82,0); }
+    }
+
+    /* ========== Welcome Card ========== */
+    .welcome-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+    .welcome-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+    }
+    .welcome-icon {
+      width: 50px; height: 50px;
+      margin: 0 auto 10px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 0 20px var(--neon-glow);
+    }
+    .welcome-card h2 {
+      font-size: clamp(13px, 3vw, 16px);
+      font-weight: 900;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+    }
+    .welcome-card p {
+      font-size: clamp(11px, 2.5vw, 13px);
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ========== Footer Credit ========== */
+    .footer-credit {
+      text-align: center;
+      padding: 4px;
+      font-size: 9px;
+      color: var(--text-muted);
+      background: var(--glass-bg);
+      border-top: 1px solid var(--glass-border);
+      flex-shrink: 0;
+    }
+    .footer-credit a {
+      color: var(--accent-primary);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* ========== LTR ========== */
+    .ltr { direction: ltr; text-align: left; }
+    .ltr .message.user { flex-direction: row-reverse; }
+    .ltr .message.bot .message-bubble { border-bottom-right-radius: 18px; border-bottom-left-radius: 5px; }
+    .ltr .message.user .message-bubble { border-bottom-left-radius: 18px; border-bottom-right-radius: 5px; }
+    .ltr .chat-input-area textarea { direction: ltr; }
+
+    /* ========== Scrollbar ========== */
+    ::selection { background: rgba(0, 242, 254, 0.2); }
+  </style>
+</head>
+<body>
+
+<!-- Background -->
+<div class="bg-layer">
+  <div class="bg-gradient"></div>
+  <div class="bg-overlay"></div>
+</div>
+<div class="particles" id="particles"></div>
+
+<div class="chat-container" id="chatContainer">
+
+  <!-- Header -->
+  <div class="chat-header">
+    <div class="header-avatar">
+      <i class="fas fa-hospital"></i>
+    </div>
+    <div class="header-info">
+      <h1 id="headerTitle">المساعد الذكي - مدينة الإمام الحسين (ع) الطبية</h1>
+      <p><span class="status-dot"></span> <span id="headerStatus">متصل الآن</span></p>
+    </div>
+    <div class="header-actions">
+      <button class="header-btn open-external-btn" id="openExternalBtn" onclick="openInNewWindow()" title="فتح في نافذة جديدة لتفعيل الميكروفون">
+        <i class="fas fa-up-right-from-square"></i> <span id="openExternalText">نافذة جديدة</span>
+      </button>
+      <button class="header-btn" onclick="setTheme('light')" data-theme-btn="light" title="فاتح"><i class="fas fa-sun"></i></button>
+      <button class="header-btn active" onclick="setTheme('dark')" data-theme-btn="dark" title="داكن"><i class="fas fa-moon"></i></button>
+      <button class="header-btn" onclick="setTheme('neon')" data-theme-btn="neon" title="نيون"><i class="fas fa-bolt"></i></button>
+      <button class="header-btn" id="langBtn" onclick="toggleLanguage()" title="English">EN</button>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div class="chat-messages" id="chatMessages">
+
+    <div class="welcome-card" id="welcomeCard">
+      <div class="welcome-icon">👋</div>
+      <h2 id="welcomeTitle">مرحباً بك!</h2>
+      <p id="welcomeText">أنا المساعد الذكي لمدينة الإمام الحسين (ع) الطبية. يمكنني مساعدتك في الاستفسار عن الخدمات، المواعيد، الأقسام، والمزيد.</p>
+    </div>
+
+    <div class="message bot">
+      <div class="message-avatar"><i class="fas fa-robot"></i></div>
+      <div class="message-content">
+        <div class="message-bubble" id="firstBotMsg">أهلاً وسهلاً! كيف يمكنني مساعدتك اليوم؟</div>
+        <div class="message-footer">
+          <button class="speak-btn" onclick="speakText(this, 'أهلاً وسهلاً! كيف يمكنني مساعدتك اليوم؟')"><i class="fas fa-volume-up"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="typing-indicator" id="typingIndicator">
+      <div class="message-avatar" style="color:var(--accent-primary);"><i class="fas fa-robot"></i></div>
+      <div class="typing-dots"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <!-- Quick Questions -->
+  <div class="quick-questions" id="quickQuestions">
+    <button class="quick-btn" onclick="sendQuickQuestion(this)" data-ar="ما هي الأقسام المتوفرة؟" data-en="What departments are available?"><i class="fas fa-building" style="margin-left:4px;font-size:10px;"></i> ما هي الأقسام المتوفرة؟</button>
+    <button class="quick-btn" onclick="sendQuickQuestion(this)" data-ar="كيف أحجز موعد؟" data-en="How to book an appointment?"><i class="fas fa-calendar-check" style="margin-left:4px;font-size:10px;"></i> كيف أحجز موعد؟</button>
+    <button class="quick-btn" onclick="sendQuickQuestion(this)" data-ar="أين قسم الطوارئ؟" data-en="Where is emergency?"><i class="fas fa-truck-medical" style="margin-left:4px;font-size:10px;"></i> أين قسم الطوارئ؟</button>
+    <button class="quick-btn" onclick="sendQuickQuestion(this)" data-ar="رسوم الدخول" data-en="Admission fees"><i class="fas fa-money-bill" style="margin-left:4px;font-size:10px;"></i> رسوم الدخول</button>
+  </div>
+
+  <!-- Input -->
+  <div class="chat-input-area">
+    <button class="input-btn mic-btn" id="micBtn" onclick="toggleVoice()">
+      <i class="fas fa-microphone"></i>
+    </button>
+    <textarea id="userInput" placeholder="اكتب سؤالك هنا..." rows="1" onkeydown="handleKeyDown(event)" oninput="autoResize(this)"></textarea>
+    <button class="input-btn send-btn" id="sendBtn" onclick="sendMessage()">
+      <i class="fas fa-paper-plane" style="transform:scaleX(-1);"></i>
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-credit">
+    مدينة الإمام الحسين (ع) الطبية | تطوير وبرمجة <a href="#">وحدة الإعلام</a>
+  </div>
+
+</div>
+
+<script>
+  var conversationHistory = [];
+  var isWaiting = false;
+  var currentLang = 'ar';
+  var isRecording = false;
+  var recognition = null;
+  var currentSpeech = null;
+
+  // ===== API URL for standalone mode =====
+  var API_URL = 'https://script.google.com/macros/s/AKfycbwpCJwC6TV5s3NwTYSW9esqYdtJhszdt-d8icTGLnBZ76R-ByA29TS8QZDp5vvURj8e1w/exec';
+  var useGoogleScriptRun = (typeof google !== 'undefined' && google.script && google.script.run);
+
+  // ===== Iframe Detection =====
+  var isInIframe = (window.top !== window.self);
+  if (isInIframe) {
+    document.getElementById('chatContainer').classList.add('in-iframe');
+  }
+
+  // ===== Open in New Window =====
+  function openInNewWindow() {
+    google.script.run.withSuccessHandler(function(url) {
+      if (url) window.open(url, '_blank');
+    }).getScriptUrl();
+  }
+
+  // ===== Theme =====
+  function setTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.body.setAttribute('data-theme', theme);
+    document.querySelectorAll('.header-btn[data-theme-btn]').forEach(function(b) {
+      b.classList.toggle('active', b.getAttribute('data-theme-btn') === theme);
+    });
+    try { localStorage.setItem('chatTheme', theme); } catch(e) {}
+  }
+  (function() {
+    try {
+      var saved = localStorage.getItem('chatTheme');
+      if (saved) setTheme(saved);
+    } catch(e) {}
+  })();
+
+  // ===== Particles =====
+  (function() {
+    var c = document.getElementById('particles');
+    for (var i = 0; i < 15; i++) {
+      var p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + '%';
+      var s = Math.random() * 3 + 1.5;
+      p.style.width = s + 'px'; p.style.height = s + 'px';
+      p.style.animationDuration = (Math.random() * 20 + 15) + 's';
+      p.style.animationDelay = (Math.random() * 15) + 's';
+      c.appendChild(p);
+    }
+  })();
+
+  // ===== Language =====
+  var strings = {
+    ar: {
+      headerTitle: 'المساعد الذكي - مدينة الإمام الحسين (ع) الطبية',
+      headerStatus: 'متصل الآن',
+      welcomeTitle: 'مرحباً بك!',
+      welcomeText: 'أنا المساعد الذكي لمدينة الإمام الحسين (ع) الطبية. يمكنني مساعدتك في الاستفسار عن الخدمات، المواعيد، الأقسام، والمزيد.',
+      firstMsg: 'أهلاً وسهلاً! كيف يمكنني مساعدتك اليوم؟',
+      placeholder: 'اكتب سؤالك هنا...',
+      langBtn: 'EN',
+      errorMsg: 'عذراً، حدث خطأ. يرجى المحاولة مرة أخرى.'
+    },
+    en: {
+      headerTitle: 'Smart Assistant - Al-Imam Al-Hussein Medical City',
+      headerStatus: 'Online now',
+      welcomeTitle: 'Welcome!',
+      welcomeText: 'I am the Smart Assistant for Al-Imam Al-Hussein Medical City. I can help you with services, appointments, departments, and more.',
+      firstMsg: 'Hello! How can I help you today?',
+      placeholder: 'Type your question here...',
+      langBtn: 'عربي',
+      errorMsg: 'Sorry, an error occurred. Please try again.'
+    }
+  };
+
+  function toggleLanguage() {
+    currentLang = currentLang === 'ar' ? 'en' : 'ar';
+    var s = strings[currentLang];
+    var container = document.getElementById('chatContainer');
+    if (currentLang === 'en') {
+      container.classList.add('ltr');
+      document.documentElement.setAttribute('dir', 'ltr');
+      document.documentElement.setAttribute('lang', 'en');
+    } else {
+      container.classList.remove('ltr');
+      document.documentElement.setAttribute('dir', 'rtl');
+      document.documentElement.setAttribute('lang', 'ar');
+    }
+    document.getElementById('headerTitle').textContent = s.headerTitle;
+    document.getElementById('headerStatus').textContent = s.headerStatus;
+    document.getElementById('welcomeTitle').textContent = s.welcomeTitle;
+    document.getElementById('welcomeText').textContent = s.welcomeText;
+    document.getElementById('langBtn').textContent = s.langBtn;
+    document.getElementById('userInput').placeholder = s.placeholder;
+    var extText = document.getElementById('openExternalText');
+    if (extText) extText.textContent = currentLang === 'ar' ? 'نافذة جديدة' : 'New Window';
+    document.querySelectorAll('.quick-btn').forEach(function(btn) {
+      var icon = btn.querySelector('i');
+      var iconHtml = icon ? icon.outerHTML + ' ' : '';
+      btn.innerHTML = iconHtml + btn.getAttribute('data-' + currentLang);
+    });
+  }
+
+  // ===== Voice =====
+  function toggleVoice() {
+    if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+      showVoiceError(currentLang === 'ar'
+        ? 'متصفحك لا يدعم التعرف على الصوت. استخدم Google Chrome.'
+        : 'Your browser does not support speech recognition. Use Google Chrome.');
+      return;
+    }
+    if (isRecording) { stopRecording(); return; }
+    startRecording();
+  }
+
+  function showVoiceError(msg) {
+    var toast = document.createElement('div');
+    toast.innerHTML = '<i class="fas fa-exclamation-triangle" style="margin-left:8px;"></i>' + msg;
+    toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(255,82,82,0.15);backdrop-filter:blur(20px);border:1px solid rgba(255,82,82,0.3);color:' + getComputedStyle(document.documentElement).getPropertyValue('--error-color') + ';padding:10px 18px;border-radius:14px;font-size:12px;font-family:Cairo,sans-serif;z-index:9999;max-width:90%;text-align:center;font-weight:700;';
+    document.body.appendChild(toast);
+    setTimeout(function() { toast.remove(); }, 4000);
+  }
+
+  function startRecording() {
+    // محاولة الوصول للميكروفون مباشرة (حتى داخل iframe Google)
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      navigator.mediaDevices.getUserMedia({ audio: true })
+        .then(function(stream) {
+          stream.getTracks().forEach(function(t) { t.stop(); });
+          startSpeechRecognition();
+        })
+        .catch(function(err) {
+          if (err.name === 'NotAllowedError' || err.name === 'SecurityError') {
+            if (isInIframe) {
+              // داخل iframe ولا يمكن الوصول للميكروفون
+              showVoiceError(currentLang === 'ar'
+                ? 'لتفعيل الميكروفون، اضغط على زر "نافذة جديدة" في الأعلى.'
+                : 'To enable microphone, click "New Window" button above.');
+              var extBtn = document.getElementById('openExternalBtn');
+              if (extBtn) {
+                extBtn.style.animation = 'micPulse 0.5s ease 3';
+                extBtn.style.borderColor = 'var(--error-color)';
+                extBtn.style.color = 'var(--error-color)';
+                setTimeout(function() {
+                  extBtn.style.animation = '';
+                  extBtn.style.borderColor = '';
+                  extBtn.style.color = '';
+                }, 2000);
+              }
+            } else {
+              showVoiceError(currentLang === 'ar'
+                ? 'تم رفض إذن الميكروفون. يرجى السماح بالوصول من إعدادات المتصفح.'
+                : 'Microphone permission denied. Allow access in browser settings.');
+            }
+          } else {
+            showVoiceError(currentLang === 'ar' ? 'خطأ في الميكروفون: ' + err.message : 'Microphone error: ' + err.message);
+          }
+        });
+    } else {
+      // المتصفح قديم، نحاول مباشرة
+      startSpeechRecognition();
+    }
+  }
+
+  function offerNewWindow() {
+    try {
+      if (window.top !== window.self) {
+        google.script.run.withSuccessHandler(function(url) {
+          if (url) {
+            var openIt = confirm(currentLang === 'ar'
+              ? 'هل تريد فتح المساعد في نافذة جديدة لتفعيل الصوت؟'
+              : 'Open assistant in a new window to enable voice?');
+            if (openIt) window.open(url, '_blank');
+          }
+        }).getScriptUrl();
+      }
+    } catch(e) {}
+  }
+
+  function startSpeechRecognition() {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    recognition = new SR();
+    recognition.lang = currentLang === 'ar' ? 'ar-IQ' : 'en-US';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    recognition.onstart = function() {
+      isRecording = true;
+      document.getElementById('micBtn').classList.add('recording');
+    };
+    recognition.onresult = function(event) {
+      var text = event.results[0][0].transcript;
+      document.getElementById('userInput').value = text;
+      autoResize(document.getElementById('userInput'));
+      stopRecording();
+      sendMessage();
+    };
+    recognition.onerror = function(event) {
+      stopRecording();
+      var errorMsg = '';
+      if (event.error === 'not-allowed') {
+        errorMsg = currentLang === 'ar' ? 'تم رفض إذن الميكروفون.' : 'Microphone permission denied.';
+        offerNewWindow();
+      } else if (event.error === 'no-speech') {
+        errorMsg = currentLang === 'ar' ? 'لم يتم اكتشاف صوت.' : 'No speech detected.';
+      } else if (event.error === 'network') {
+        errorMsg = currentLang === 'ar' ? 'خطأ في الشبكة.' : 'Network error.';
+      } else {
+        errorMsg = currentLang === 'ar' ? 'خطأ في التعرف على الصوت.' : 'Speech recognition error.';
+      }
+      if (errorMsg) showVoiceError(errorMsg);
+    };
+    recognition.onend = function() { stopRecording(); };
+    try { recognition.start(); } catch(e) {
+      stopRecording();
+      showVoiceError(currentLang === 'ar' ? 'لا يمكن تشغيل التعرف على الصوت.' : 'Cannot start speech recognition.');
+    }
+  }
+
+  function stopRecording() {
+    isRecording = false;
+    document.getElementById('micBtn').classList.remove('recording');
+    if (recognition) { try { recognition.stop(); } catch(e) {} recognition = null; }
+  }
+
+  function speakText(btn, text) {
+    if (currentSpeech) {
+      window.speechSynthesis.cancel();
+      if (currentSpeech === btn) { btn.classList.remove('speaking'); currentSpeech = null; return; }
+    }
+    if (!('speechSynthesis' in window)) return;
+    var cleanText = text.replace(/[*#_~`]/g, '');
+    var utterance = new SpeechSynthesisUtterance(cleanText);
+    utterance.lang = currentLang === 'ar' ? 'ar-SA' : 'en-US';
+    utterance.rate = 0.9;
+    btn.classList.add('speaking');
+    currentSpeech = btn;
+    utterance.onend = function() { btn.classList.remove('speaking'); currentSpeech = null; };
+    utterance.onerror = function() { btn.classList.remove('speaking'); currentSpeech = null; };
+    window.speechSynthesis.speak(utterance);
+  }
+
+  // ===== Messaging =====
+  function sendMessage() {
+    var input = document.getElementById('userInput');
+    var message = input.value.trim();
+    if (!message || isWaiting) return;
+    addMessage(message, 'user');
+    input.value = '';
+    autoResize(input);
+    document.getElementById('quickQuestions').style.display = 'none';
+    showTyping(true);
+    isWaiting = true;
+    document.getElementById('sendBtn').disabled = true;
+    conversationHistory.push({ role: 'user', text: message });
+    if (useGoogleScriptRun) {
+      google.script.run
+        .withSuccessHandler(function(response) {
+          handleAIResponse(response);
+        })
+        .withFailureHandler(function(error) {
+          handleAIError();
+        })
+        .processMessage(message, JSON.stringify(conversationHistory));
+    } else {
+      // Standalone mode - use fetch API
+      fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ message: message, history: conversationHistory })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        handleAIResponse(JSON.stringify(data));
+      })
+      .catch(function(err) {
+        handleAIError();
+      });
+    }
+  }
+
+  function handleAIResponse(response) {
+    showTyping(false);
+    isWaiting = false;
+    document.getElementById('sendBtn').disabled = false;
+    var data = JSON.parse(response);
+    addMessage(data.reply, 'bot');
+    conversationHistory.push({ role: 'model', text: data.reply });
+    if (conversationHistory.length > 20) conversationHistory = conversationHistory.slice(-20);
+  }
+
+  function handleAIError() {
+    showTyping(false);
+    isWaiting = false;
+    document.getElementById('sendBtn').disabled = false;
+    addMessage(strings[currentLang].errorMsg, 'bot');
+  }
+
+  function sendQuickQuestion(btn) {
+    var text = btn.getAttribute('data-' + currentLang);
+    document.getElementById('userInput').value = text;
+    sendMessage();
+  }
+
+  function addMessage(text, sender) {
+    var container = document.getElementById('chatMessages');
+    var typingEl = document.getElementById('typingIndicator');
+    var time = new Date().toLocaleTimeString(currentLang === 'ar' ? 'ar-SA' : 'en-US', { hour: '2-digit', minute: '2-digit' });
+    var avatarIcon = sender === 'bot' ? '<i class="fas fa-robot"></i>' : '<i class="fas fa-user"></i>';
+    var escapedText = escapeHTML(text);
+    var safeText = text.replace(/'/g, "\\'").replace(/\n/g, ' ');
+    var speakBtn = sender === 'bot' ? '<button class="speak-btn" onclick="speakText(this, \'' + safeText + '\')"><i class="fas fa-volume-up"></i></button>' : '';
+    var html =
+      '<div class="message ' + sender + '">' +
+        '<div class="message-avatar">' + avatarIcon + '</div>' +
+        '<div class="message-content">' +
+          '<div class="message-bubble">' + escapedText + '</div>' +
+          '<div class="message-footer">' +
+            '<span class="message-time">' + time + '</span>' +
+            speakBtn +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    typingEl.insertAdjacentHTML('beforebegin', html);
+    scrollToBottom();
+  }
+
+  function showTyping(show) {
+    var el = document.getElementById('typingIndicator');
+    if (show) el.classList.add('active'); else el.classList.remove('active');
+    if (show) scrollToBottom();
+  }
+
+  function scrollToBottom() {
+    var c = document.getElementById('chatMessages');
+    setTimeout(function() { c.scrollTop = c.scrollHeight; }, 50);
+  }
+
+  function autoResize(t) {
+    t.style.height = 'auto';
+    t.style.height = Math.min(t.scrollHeight, 70) + 'px';
+  }
+
+  function handleKeyDown(e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+  }
+
+  function escapeHTML(text) {
+    var d = document.createElement('div');
+    d.textContent = text;
+    return d.innerHTML;
+  }
+</script>
+
+</body>
+</html>
